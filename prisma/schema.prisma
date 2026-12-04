@@ -9,7 +9,6 @@ datasource db {
 
 model Submission {
   id                      String   @id @default(cuid())
-  nomorBukti              String   @unique @map("nomor_bukti")
   paketId                 String   @map("paket_id")
   paketPelatihanProgramId String   @map("paket_pelatihan_program_id")
   namaPaket               String   @map("nama_paket")

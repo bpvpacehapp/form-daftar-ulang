@@ -61,20 +61,6 @@ function formatWibDateTime(date: Date): string {
   );
 }
 
-function generateNomorBukti(): string {
-  const now = new Date();
-  const ymd = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Jakarta",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  })
-    .format(now)
-    .replace(/-/g, "");
-  const suffix = crypto.randomBytes(3).toString("hex").toUpperCase();
-  return `DU-${ymd}-${suffix}`;
-}
-
 function getUploadDir(): string {
   const configured = process.env.UPLOAD_DIR?.trim() || "./storage/uploads";
   return path.resolve(process.cwd(), configured);
@@ -95,7 +81,6 @@ class LocalSubmissionRepository implements SubmissionRepository {
       });
       if (existingByKey) {
         return {
-          nomorBukti: existingByKey.nomorBukti,
           nama: existingByKey.nama,
           namaPaket: existingByKey.namaPaket,
           namaProgramLengkap: existingByKey.namaProgramLengkap,
@@ -133,11 +118,9 @@ class LocalSubmissionRepository implements SubmissionRepository {
         });
       }
 
-      const nomorBukti = generateNomorBukti();
       const created = await prisma.$transaction(async (tx) => {
         const submission = await tx.submission.create({
           data: {
-            nomorBukti,
             paketId: input.paket.id,
             paketPelatihanProgramId: input.program.id,
             namaPaket: input.paket.namaPaket,
@@ -178,7 +161,6 @@ class LocalSubmissionRepository implements SubmissionRepository {
       });
 
       return {
-        nomorBukti: created.nomorBukti,
         nama: created.nama,
         namaPaket: created.namaPaket,
         namaProgramLengkap: created.namaProgramLengkap,
@@ -200,7 +182,6 @@ class LocalSubmissionRepository implements SubmissionRepository {
           });
           if (existing) {
             return {
-              nomorBukti: existing.nomorBukti,
               nama: existing.nama,
               namaPaket: existing.namaPaket,
               namaProgramLengkap: existing.namaProgramLengkap,

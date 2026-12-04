@@ -67,7 +67,6 @@ export async function GET(req: NextRequest) {
 
     const data = rows.map((row) => ({
       id: row.id,
-      nomorBukti: row.nomorBukti,
       paketId: row.paketId,
       paketPelatihanProgramId: row.paketPelatihanProgramId,
       namaPaket: row.namaPaket,

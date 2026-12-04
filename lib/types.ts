@@ -66,7 +66,6 @@ export type JenisBerkas =
   | "SCREENSHOT_INSTAGRAM";
 
 export interface SubmissionSuccessResult {
-  nomorBukti: string;
   nama: string;
   namaPaket: string;
   namaProgramLengkap: string;

@@ -212,9 +212,9 @@ export function PersonalDataStep({
   };
 
   return (
-    <div className="space-y-5">
+      <div className="space-y-4 sm:space-y-5">
       <div>
-        <h2 className="text-base font-semibold text-slate-900">
+        <h2 className="text-sm font-semibold text-slate-900 sm:text-base">
           Tahap 2: Data Diri Peserta
         </h2>
         <p className="mt-0.5 text-xs text-slate-700">
@@ -660,19 +660,19 @@ export function PersonalDataStep({
         <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" />
         <div className="fixed inset-0 flex items-center justify-center p-4">
           <DialogPanel className="flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-xl">
-            <div className="shrink-0 border-b border-slate-200 px-5 pt-5 pb-3">
-              <DialogTitle className="text-lg font-bold text-slate-900">
+            <div className="shrink-0 border-b border-slate-200 px-4 pt-4 pb-2.5 sm:px-5 sm:pt-5 sm:pb-3">
+              <DialogTitle className="text-base font-bold text-slate-900 sm:text-lg">
                 Apakah data yang diisi sudah benar dan sesuai?
               </DialogTitle>
-              <p className="mt-1 text-sm text-slate-700">
+              <p className="mt-1 text-xs text-slate-700 sm:text-sm">
                 Periksa kembali seluruh data berikut sebelum melanjutkan ke
                 tahap upload berkas.
               </p>
             </div>
 
-            <div className="visible-scrollbar flex-1 overflow-y-auto px-5 py-3">
+            <div className="visible-scrollbar flex-1 overflow-y-auto px-4 py-3 sm:px-5">
               <div className="overflow-hidden rounded-xl border border-slate-200">
-                <table className="w-full border-collapse text-left text-sm">
+                <table className="w-full table-fixed border-collapse text-left text-xs sm:text-sm">
                   <tbody className="divide-y divide-slate-200 bg-white">
                     {[
                       ["1. NIK", value.nik],
@@ -699,11 +699,11 @@ export function PersonalDataStep({
                       <tr key={label} className="even:bg-slate-50/70">
                         <th
                           scope="row"
-                          className="w-2/5 px-3.5 py-2.5 align-top font-bold text-slate-900"
+                          className="w-[42%] px-2.5 py-2 align-top font-bold text-slate-900 sm:w-2/5 sm:px-3.5 sm:py-2.5"
                         >
                           {label}
                         </th>
-                        <td className="w-3/5 px-3.5 py-2.5 align-top font-normal break-words text-slate-800">
+                        <td className="w-[58%] px-2.5 py-2 align-top font-normal break-words [overflow-wrap:anywhere] text-slate-800 sm:w-3/5 sm:px-3.5 sm:py-2.5">
                           {val || "-"}
                         </td>
                       </tr>
@@ -713,7 +713,7 @@ export function PersonalDataStep({
               </div>
             </div>
 
-            <div className="flex shrink-0 flex-col-reverse gap-2.5 border-t border-slate-200 bg-white px-5 py-3.5 sm:flex-row sm:justify-end">
+            <div className="flex shrink-0 flex-col-reverse gap-2 border-t border-slate-200 bg-white px-4 py-3 sm:flex-row sm:justify-end sm:gap-2.5 sm:px-5 sm:py-3.5">
               <button
                 type="button"
                 onClick={() => setConfirmOpen(false)}

@@ -73,7 +73,7 @@ export function SearchableCombobox({
     <div className="w-full">
       <label
         htmlFor={id}
-        className="mb-1.5 block text-sm font-medium text-slate-800"
+        className="mb-1.5 block text-xs font-medium text-slate-800 sm:text-sm"
       >
         {label}
         {required && <span className="ml-1 text-red-600">*</span>}
@@ -90,7 +90,7 @@ export function SearchableCombobox({
         <div className="relative">
           <ComboboxInput
             id={id}
-            className={`w-full rounded-xl border bg-white py-3 pl-3.5 pr-10 text-sm text-slate-900 shadow-xs transition outline-none focus:ring-2 ${
+            className={`w-full rounded-xl border bg-white py-2.5 pl-3 pr-9 text-xs text-slate-900 shadow-xs transition outline-none focus:ring-2 sm:py-3 sm:pl-3.5 sm:pr-10 sm:text-sm ${
               error
                 ? "border-red-400 focus:border-red-500 focus:ring-red-200"
                 : "border-slate-300 focus:border-blue-600 focus:ring-blue-100"
@@ -114,7 +114,7 @@ export function SearchableCombobox({
             )}
           </ComboboxButton>
 
-          <ComboboxOptions className="visible-scrollbar absolute left-0 right-0 z-50 mt-1 max-h-64 w-full overflow-auto rounded-xl border border-slate-200 bg-white py-1 text-sm shadow-lg empty:invisible">
+          <ComboboxOptions className="visible-scrollbar absolute left-0 right-0 z-50 mt-1 max-h-64 w-full overflow-auto rounded-xl border border-slate-200 bg-white py-1 text-xs shadow-lg empty:invisible sm:text-sm">
             {visibleOptions.length === 0 ? (
               <div className="px-3.5 py-2.5 text-slate-500">{emptyText}</div>
             ) : (

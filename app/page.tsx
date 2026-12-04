@@ -214,7 +214,7 @@ export default function HomePage() {
         <p className="text-[11px] font-semibold tracking-wider text-blue-100 uppercase">
           Balai Pelatihan Vokasi dan Produktivitas
         </p>
-        <h1 className="mt-1 text-lg font-bold leading-snug sm:text-xl">
+        <h1 className="mt-1 text-base font-bold leading-snug sm:text-xl">
           Formulir Pendaftaran Ulang Pelatihan
         </h1>
       </header>

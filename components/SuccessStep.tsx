@@ -45,7 +45,7 @@ function AccordionSection({
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
-        className="flex w-full items-center justify-between gap-2 bg-slate-50 px-4 py-3 text-left text-sm font-bold text-slate-900 transition hover:bg-slate-100"
+        className="flex w-full items-center justify-between gap-2 bg-slate-50 px-3 py-2.5 text-left text-xs font-bold text-slate-900 transition hover:bg-slate-100 sm:px-4 sm:py-3 sm:text-sm"
       >
         <span>{title}</span>
         <ChevronDown
@@ -85,10 +85,10 @@ export function SuccessStep({
       </div>
 
       <div>
-        <h2 className="text-lg font-bold text-slate-900">
+        <h2 className="text-base font-bold text-slate-900 sm:text-lg">
           Pendaftaran Ulang Berhasil Dikirim
         </h2>
-        <p className="mt-1 text-sm text-slate-700">
+        <p className="mt-1 text-xs text-slate-700 sm:text-sm">
           Data Anda telah tersimpan. Klik tiap bagian di bawah untuk memeriksa
           kembali data yang dikirim.
         </p>
@@ -100,7 +100,7 @@ export function SuccessStep({
           isOpen={openStep === "1"}
           onToggle={() => toggle("1")}
         >
-          <table className="w-full border-collapse text-left text-sm">
+          <table className="w-full table-fixed border-collapse text-left text-xs sm:text-sm">
             <tbody className="divide-y divide-slate-200 bg-white">
               {[
                 ["Batch Pelatihan", result.namaPaket],
@@ -111,11 +111,11 @@ export function SuccessStep({
                 <tr key={label} className="even:bg-slate-50/70">
                   <th
                     scope="row"
-                    className="w-2/5 px-4 py-2.5 align-top font-bold text-slate-900"
+                    className="w-[42%] px-2.5 py-2 align-top font-bold text-slate-900 sm:w-2/5 sm:px-4 sm:py-2.5"
                   >
                     {label}
                   </th>
-                  <td className="w-3/5 px-4 py-2.5 align-top font-normal break-words text-slate-800">
+                  <td className="w-[58%] px-2.5 py-2 align-top font-normal break-words [overflow-wrap:anywhere] text-slate-800 sm:w-3/5 sm:px-4 sm:py-2.5">
                     {val}
                   </td>
                 </tr>
@@ -129,7 +129,7 @@ export function SuccessStep({
           isOpen={openStep === "2"}
           onToggle={() => toggle("2")}
         >
-          <table className="w-full border-collapse text-left text-sm">
+          <table className="w-full table-fixed border-collapse text-left text-xs sm:text-sm">
             <tbody className="divide-y divide-slate-200 bg-white">
               {[
                 ["1. NIK", personalData.nik],
@@ -156,11 +156,11 @@ export function SuccessStep({
                 <tr key={label} className="even:bg-slate-50/70">
                   <th
                     scope="row"
-                    className="w-2/5 px-4 py-2.5 align-top font-bold text-slate-900"
+                    className="w-[42%] px-2.5 py-2 align-top font-bold text-slate-900 sm:w-2/5 sm:px-4 sm:py-2.5"
                   >
                     {label}
                   </th>
-                  <td className="w-3/5 px-4 py-2.5 align-top font-normal break-words text-slate-800">
+                  <td className="w-[58%] px-2.5 py-2 align-top font-normal break-words [overflow-wrap:anywhere] text-slate-800 sm:w-3/5 sm:px-4 sm:py-2.5">
                     {val || "-"}
                   </td>
                 </tr>
@@ -174,17 +174,17 @@ export function SuccessStep({
           isOpen={openStep === "3"}
           onToggle={() => toggle("3")}
         >
-          <table className="w-full border-collapse text-left text-sm">
+          <table className="w-full table-fixed border-collapse text-left text-xs sm:text-sm">
             <tbody className="divide-y divide-slate-200 bg-white">
               {uploadedList.map((item) => (
                 <tr key={item.label} className="even:bg-slate-50/70">
                   <th
                     scope="row"
-                    className="w-2/5 px-4 py-2.5 align-top font-bold text-slate-900"
+                    className="w-[42%] px-2.5 py-2 align-top font-bold text-slate-900 sm:w-2/5 sm:px-4 sm:py-2.5"
                   >
                     {item.label}
                   </th>
-                  <td className="w-3/5 px-4 py-2.5 align-top font-normal break-words text-slate-800">
+                  <td className="w-[58%] px-2.5 py-2 align-top font-normal break-words [overflow-wrap:anywhere] text-slate-800 sm:w-3/5 sm:px-4 sm:py-2.5">
                     {item.file
                       ? `${item.file.name} (${formatFileSize(item.file.size)})`
                       : "-"}

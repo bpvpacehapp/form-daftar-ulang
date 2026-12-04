@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Submission {
+  id                      String   @id @default(cuid())
+  nomorBukti              String   @unique @map("nomor_bukti")
+  paketId                 String   @map("paket_id")
+  paketPelatihanProgramId String   @map("paket_pelatihan_program_id")
+  namaPaket               String   @map("nama_paket")
+  namaProgramLengkap      String   @map("nama_program_lengkap")
+  namaLokasi              String   @map("nama_lokasi")
+  tglMulaiPelatihan       String?  @map("tgl_mulai_pelatihan")
+  tglAkhirDaftarUlang     String?  @map("tgl_akhir_daftar_ulang")
+
+  nik                String   @db.VarChar(16)
+  nama               String
+  tempatLahir        String   @map("tempat_lahir")
+  tanggalLahir       DateTime @db.Date @map("tanggal_lahir")
+  jenisKelamin       String   @map("jenis_kelamin")
+  alamatKtp          String   @db.Text @map("alamat_ktp")
+  pendidikanTerakhir String   @map("pendidikan_terakhir")
+
+  provinsiKode  String @map("provinsi_kode")
+  provinsiNama  String @map("provinsi_nama")
+  kabupatenKode String @map("kabupaten_kode")
+  kabupatenNama String @map("kabupaten_nama")
+  kecamatanKode String @map("kecamatan_kode")
+  kecamatanNama String @map("kecamatan_nama")
+  kelurahanKode String @map("kelurahan_kode")
+  kelurahanNama String @map("kelurahan_nama")
+
+  noWhatsapp String @map("no_whatsapp")
+  noDarurat  String @map("no_darurat")
+  email      String @db.VarChar(254)
+
+  waktuPersetujuan DateTime @map("waktu_persetujuan")
+  idempotencyKey   String?  @unique @map("idempotency_key")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  files SubmissionFile[]
+
+  @@index([nik, paketId])
+  @@index([paketId])
+  @@index([createdAt])
+  @@map("submissions")
+}
+
+model SubmissionFile {
+  id           String     @id @default(cuid())
+  submissionId String     @map("submission_id")
+  submission   Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  jenis        String
+  namaAsli     String     @map("nama_asli")
+  path         String
+  ukuran       Int
+  createdAt    DateTime   @default(now()) @map("created_at")
+
+  @@index([submissionId])
+  @@map("submission_files")
+}
+
+model RateLimitCounter {
+  key       String   @id
+  count     Int      @default(1)
+  expiresAt DateTime @map("expires_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([expiresAt])
+  @@map("rate_limit_counters")
+}

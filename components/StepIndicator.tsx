@@ -11,9 +11,9 @@ export type FormStep =
 
 const STEPS: Array<{ key: FormStep; label: string; short: string }> = [
   { key: "pengumuman", label: "Pengumuman", short: "Info" },
-  { key: "pelatihan", label: "Pilih Pelatihan", short: "1. Pelatihan" },
-  { key: "data-diri", label: "Data Diri", short: "2. Data" },
-  { key: "upload", label: "Upload Berkas", short: "3. Berkas" },
+  { key: "pelatihan", label: "Pilih Pelatihan", short: "Pelatihan" },
+  { key: "data-diri", label: "Data Diri", short: "Data" },
+  { key: "upload", label: "Upload Berkas", short: "Berkas" },
   { key: "selesai", label: "Selesai", short: "Selesai" },
 ];
 

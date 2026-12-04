@@ -10,8 +10,11 @@ import {
   FileUp,
   Image as ImageIcon,
   Loader2,
+  RotateCcw,
   Trash2,
   X,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 import {
   formatFileSize,
@@ -256,10 +259,16 @@ export function UploadStep({
     "https://www.instagram.com/blkbandaaceh/";
   const [previewExample, setPreviewExample] =
     useState<ExamplePreviewSpec | null>(null);
+  const [zoom, setZoom] = useState(1);
   const [exampleUrls, setExampleUrls] = useState<{
     assesmen: string | null;
     formulir: string | null;
   }>({ assesmen: null, formulir: null });
+
+  const openExampleModal = (spec: ExamplePreviewSpec) => {
+    setZoom(1);
+    setPreviewExample(spec);
+  };
 
   useEffect(() => {
     let active = true;
@@ -338,7 +347,7 @@ export function UploadStep({
             title: "Contoh File Hasil Asesmen",
             fallbackPath: "public/images/contoh-asesmen.png",
           }}
-          onOpenExample={setPreviewExample}
+          onOpenExample={openExampleModal}
           helper={
             <p>
               Diunduh dari SiapLatih:{" "}
@@ -432,17 +441,17 @@ export function UploadStep({
         </button>
       </div>
 
-      {/* Modal Pratinjau Contoh File */}
+      {/* Modal Pratinjau Contoh File dengan Zoom */}
       <Dialog
         open={Boolean(previewExample)}
         onClose={() => setPreviewExample(null)}
         className="relative z-50"
       >
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs" />
-        <div className="fixed inset-0 flex items-center justify-center p-4">
-          <DialogPanel className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white p-4 shadow-xl sm:p-5">
-            <div className="flex items-center justify-between gap-2">
-              <DialogTitle className="text-base font-bold text-slate-900">
+        <div className="fixed inset-0 flex items-center justify-center p-3 sm:p-4">
+          <DialogPanel className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-xl">
+            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 px-4 py-3 sm:px-5">
+              <DialogTitle className="text-sm font-bold text-slate-900 sm:text-base">
                 {previewExample?.title}
               </DialogTitle>
               <button
@@ -455,16 +464,68 @@ export function UploadStep({
               </button>
             </div>
 
-            <div className="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+            {resolvedPreviewSrc && (
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50 px-4 py-2 text-xs">
+                <span className="text-slate-600">
+                  Ketuk gambar atau gunakan tombol untuk memperbesar
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setZoom((z) => Math.max(1, z - 0.5))}
+                    disabled={zoom <= 1}
+                    aria-label="Perkecil gambar"
+                    className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white p-1.5 text-slate-700 hover:bg-slate-100 disabled:opacity-40"
+                  >
+                    <ZoomOut className="h-4 w-4" />
+                  </button>
+                  <span className="min-w-[3.2rem] text-center font-semibold text-slate-800">
+                    {Math.round(zoom * 100)}%
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setZoom((z) => Math.min(3, z + 0.5))}
+                    disabled={zoom >= 3}
+                    aria-label="Perbesar gambar"
+                    className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white p-1.5 text-slate-700 hover:bg-slate-100 disabled:opacity-40"
+                  >
+                    <ZoomIn className="h-4 w-4" />
+                  </button>
+                  {zoom > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => setZoom(1)}
+                      aria-label="Reset zoom"
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                      <span>Reset</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+
+            <div className="visible-scrollbar flex-1 overflow-auto bg-slate-100 p-2 touch-pan-x touch-pan-y sm:p-3">
               {resolvedPreviewSrc ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={resolvedPreviewSrc}
                   alt={previewExample?.title || "Contoh berkas"}
-                  className="max-h-[65vh] w-full object-contain"
+                  onClick={() => setZoom((z) => (z === 1 ? 2 : 1))}
+                  style={
+                    zoom === 1
+                      ? undefined
+                      : { width: `${zoom * 100}%`, maxWidth: "none" }
+                  }
+                  className={`mx-auto rounded-lg bg-white shadow-xs transition-all ${
+                    zoom === 1
+                      ? "w-full cursor-zoom-in object-contain"
+                      : "cursor-zoom-out"
+                  }`}
                 />
               ) : (
-                <div className="flex flex-col items-center justify-center gap-2 p-8 text-center text-xs text-slate-700">
+                <div className="flex flex-col items-center justify-center gap-2 rounded-xl bg-white p-8 text-center text-xs text-slate-700">
                   <ImageIcon className="h-10 w-10 text-slate-400" />
                   <p className="font-semibold text-slate-800">
                     Gambar contoh belum tersedia.
@@ -480,7 +541,7 @@ export function UploadStep({
               )}
             </div>
 
-            <div className="mt-4 flex justify-end">
+            <div className="flex shrink-0 justify-end border-t border-slate-200 bg-white px-4 py-3 sm:px-5">
               <button
                 type="button"
                 onClick={() => setPreviewExample(null)}

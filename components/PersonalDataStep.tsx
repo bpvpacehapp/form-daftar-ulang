@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
-import { Lock, UploadCloud } from "lucide-react";
+import { Calendar, Lock, UploadCloud } from "lucide-react";
 import type { WilayahItem } from "@/lib/types";
 import {
   dataDiriSchema,
@@ -57,6 +57,26 @@ function formatTanggalLahirIndo(dateStr: string): string {
   }).format(date);
 }
 
+function isoToDdMmYyyy(iso: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "";
+  const [y, m, d] = iso.split("-");
+  return `${d}/${m}/${y}`;
+}
+
+function ddMmYyyyToIso(display: string): string {
+  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(display.trim());
+  if (!match) return "";
+  const [, d, m, y] = match;
+  return `${y}-${m}-${d}`;
+}
+
+function formatDateTyping(raw: string): string {
+  const digits = raw.replace(/\D/g, "").slice(0, 8);
+  if (digits.length <= 2) return digits;
+  if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+  return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+}
+
 export function PersonalDataStep({
   value,
   onChange,
@@ -65,6 +85,20 @@ export function PersonalDataStep({
 }: PersonalDataStepProps) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [dateInputText, setDateInputText] = useState(() =>
+    isoToDdMmYyyy(value.tanggalLahir)
+  );
+  const nativeDateRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (value.tanggalLahir) {
+      const formatted = isoToDdMmYyyy(value.tanggalLahir);
+      if (formatted) setDateInputText(formatted);
+    } else if (ddMmYyyyToIso(dateInputText)) {
+      setDateInputText("");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value.tanggalLahir]);
 
   const [provinces, setProvinces] = useState<WilayahItem[]>([]);
   const [regencies, setRegencies] = useState<WilayahItem[]>([]);
@@ -332,18 +366,59 @@ export function PersonalDataStep({
           <p className="mt-0.5 mb-1.5 text-xs text-slate-700">
             Format DD/MM/YYYY, minimal usia 17 tahun.
           </p>
-          <input
-            id="field-tanggalLahir"
-            type="date"
-            max={getMaxBirthDate17()}
-            value={value.tanggalLahir}
-            onChange={(e) => updateField("tanggalLahir", e.target.value)}
-            className={`w-full rounded-xl border bg-white px-3.5 py-3 text-sm text-slate-900 outline-none focus:ring-2 ${
-              errors.tanggalLahir
-                ? "border-red-400 focus:border-red-500 focus:ring-red-200"
-                : "border-slate-300 focus:border-blue-600 focus:ring-blue-100"
-            }`}
-          />
+          <div className="relative">
+            <input
+              id="field-tanggalLahir"
+              type="text"
+              inputMode="numeric"
+              maxLength={10}
+              value={dateInputText}
+              onChange={(e) => {
+                const formatted = formatDateTyping(e.target.value);
+                setDateInputText(formatted);
+                const iso = ddMmYyyyToIso(formatted);
+                updateField("tanggalLahir", iso);
+              }}
+              placeholder="DD/MM/YYYY"
+              autoComplete="off"
+              className={`w-full rounded-xl border bg-white py-3 pr-10 pl-3.5 text-sm text-slate-900 outline-none focus:ring-2 ${
+                errors.tanggalLahir
+                  ? "border-red-400 focus:border-red-500 focus:ring-red-200"
+                  : "border-slate-300 focus:border-blue-600 focus:ring-blue-100"
+              }`}
+            />
+            <input
+              ref={nativeDateRef}
+              type="date"
+              tabIndex={-1}
+              aria-hidden="true"
+              max={getMaxBirthDate17()}
+              value={value.tanggalLahir}
+              onChange={(e) => {
+                const iso = e.target.value;
+                updateField("tanggalLahir", iso);
+                setDateInputText(isoToDdMmYyyy(iso));
+              }}
+              className="pointer-events-none absolute right-2 bottom-0 h-0 w-0 opacity-0"
+            />
+            <button
+              type="button"
+              aria-label="Pilih tanggal lahir dari kalender"
+              onClick={() => {
+                const el = nativeDateRef.current;
+                if (!el) return;
+                if (typeof el.showPicker === "function") {
+                  el.showPicker();
+                } else {
+                  el.focus();
+                  el.click();
+                }
+              }}
+              className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500 hover:text-blue-700"
+            >
+              <Calendar className="h-4 w-4" />
+            </button>
+          </div>
           {errors.tanggalLahir && (
             <p className="mt-1 text-xs text-red-600">{errors.tanggalLahir}</p>
           )}

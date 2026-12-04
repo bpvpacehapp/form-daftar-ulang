@@ -45,6 +45,35 @@ USE_MOCK_API="true"
 - **`NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`**: Variabel berawalan `NEXT_PUBLIC_` terlihat di browser. Pastikan API key Google Maps dibatasi (*restrict*) per **HTTP referrer / domain** dan per **API yang diizinkan** di Google Cloud Console.
 - **Timezone `statusDaftarUlang` di SIMPEL-BPVP**: Saat ini SIMPEL-BPVP menghitung `statusDaftarUlang` berdasarkan tanggal **UTC** (di WIB pergantian hari terjadi pukul 07.00 WIB). Aplikasi ini tidak menghitung ulang status secara diam-diam. **Usulan perbaikan di SIMPEL-BPVP:** gunakan zona waktu `Asia/Jakarta` saat membandingkan `tglMulaiDaftarUlang` dan `tglAkhirDaftarUlang`.
 
+## API Pengambilan Data Peserta (untuk SIMPEL-BPVP)
+
+Aplikasi ini menyediakan endpoint untuk mengambil data peserta yang sudah mendaftar ulang berdasarkan paket dan program pelatihan:
+
+### 1. Ambil Daftar Peserta
+
+```http
+GET /api/public/peserta?paketId={paketId}&paketPelatihanProgramId={programLinkId}
+```
+
+- **Header (wajib jika `EXTERNAL_API_KEY` diisi):** `x-api-key: <EXTERNAL_API_KEY>` atau `Authorization: Bearer <EXTERNAL_API_KEY>`
+- **Query Parameters (opsional):**
+  - `paketId`: filter berdasarkan ID paket pelatihan
+  - `paketPelatihanProgramId`: filter berdasarkan `programs[i].id`
+  - `nik`: filter berdasarkan NIK persis
+  - `q`: pencarian berdasarkan nama, NIK, atau email
+  - `page` (default `1`), `limit` (default `50`, maks. `200`)
+- **Format Tanggal pada Response:** `DD/MM/YYYY` untuk `tanggalLahir`, `DD/MM/YYYY HH:mm:ss WIB` untuk `createdAt` dan `waktuPersetujuan`.
+
+### 2. Unduh / Pratinjau Berkas Peserta
+
+```http
+GET /api/public/peserta/files/{fileId}
+```
+
+- **Header (wajib jika `EXTERNAL_API_KEY` diisi):** `x-api-key: <EXTERNAL_API_KEY>` atau `Authorization: Bearer <EXTERNAL_API_KEY>`
+
+---
+
 ## Usulan Kontrak API `POST` di SIMPEL-BPVP (untuk `SUBMISSION_TARGET="simpel"`)
 
 Saat penyimpanan dipindahkan ke SIMPEL-BPVP, disarankan menambahkan endpoint berikut di SIMPEL-BPVP:

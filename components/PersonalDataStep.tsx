@@ -330,7 +330,7 @@ export function PersonalDataStep({
             4. Tanggal Lahir <span className="text-red-600">*</span>
           </label>
           <p className="mt-0.5 mb-1.5 text-xs text-slate-700">
-            Minimal usia 17 tahun.
+            Format DD/MM/YYYY, minimal usia 17 tahun.
           </p>
           <input
             id="field-tanggalLahir"
